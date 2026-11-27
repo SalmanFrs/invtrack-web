@@ -1,13 +1,21 @@
 # InvTrack Web
 
-Frontend single-page application (SPA) for the **InvTrack Multi-Warehouse Inventory Management System**, providing real-time stock monitoring, atomic stock mutations, inter-branch transfers, and role-based access control.
+[![React](https://img.shields.io/badge/React_19.3-087EA4?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript_7.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite_8.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![React Router](https://img.shields.io/badge/React_Router_7.18-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![Axios](https://img.shields.io/badge/Axios_1.21-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
 
-![React 19.3](https://img.shields.io/badge/React%2019.3-087EA4?style=for-the-badge&logo=react&logoColor=white)
-![TypeScript 7.0](https://img.shields.io/badge/TypeScript%207.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite 8.4](https://img.shields.io/badge/Vite%208.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Tailwind CSS 4.3](https://img.shields.io/badge/Tailwind%20CSS%204.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![React Router 7.18](https://img.shields.io/badge/React%20Router%207.18-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
-![Axios 1.21](https://img.shields.io/badge/Axios%201.21-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
+Frontend single-page application (SPA) for the **InvTrack Multi-Warehouse Inventory Management System**, delivering real-time stock monitoring, atomic mutations, inter-branch transfers, and role-based access control.
+
+📁 **Repository:** [https://github.com/SalmanFrs/invtrack-web](https://github.com/SalmanFrs/invtrack-web)
+
+---
+
+## Project Overview
+
+**InvTrack Web** is the React + TypeScript frontend SPA for the InvTrack multi-branch warehouse platform. It connects to the **InvTrack API** backend using Laravel Sanctum Bearer token authentication to provide branch-scoped inventory operations, immutable stocktake and mutation auditing, and multi-stage inter-branch transfer workflows.
 
 ---
 
@@ -19,19 +27,7 @@ Frontend single-page application (SPA) for the **InvTrack Multi-Warehouse Invent
 - **Stock Mutation History:** Append-only audit trail with multi-criteria filtering, `before → delta → after` flow display, CSV audit export, and a read-only detail modal.
 - **Inter-Branch Transfers:** Full transfer lifecycle (`requested` → `in_transit` → `received` / `rejected`), visual route indicators, role-gated approval/receipt actions, and a slide-over **Create Transfer Drawer** with live source stock validation.
 - **Product Catalog & Branches/RBAC:** Master CRUD for products, categories, and warehouses (role-restricted), plus an RBAC roles & permissions directory.
-- **UI/UX:** Default Light Mode with class-based Dark Mode toggle, responsive sidebar/topbar navigation, and lazy-loaded route code splitting.
-
----
-
-## Tech Stack
-
-- **Framework:** React 19 + TypeScript
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Routing:** React Router v7
-- **HTTP Client:** Axios
-- **Icons:** Lucide React
-- **Linting:** Oxlint
+- **UI/UX & Performance:** Default Light Mode with class-based Dark Mode toggle, responsive sidebar/topbar navigation, and lazy-loaded route code splitting.
 
 ---
 
@@ -64,61 +60,50 @@ src/
 
 ---
 
-## Getting Started
+## Local Setup
 
-### Prerequisites
+1. **Prerequisites:**
+   - **Node.js** (v18+ recommended) and **npm**
+   - A running instance of the [**invtrack-api**](https://github.com/SalmanFrs/invtrack-api) backend
 
-- **Node.js** (v18+ recommended) and **npm**
-- A running instance of the [**invtrack-api**](https://github.com/SalmanFrs/invtrack-api) backend
-
-### Local Setup
-
-1. **Clone the repository:**
-
+2. **Clone & install dependencies:**
    ```bash
    git clone https://github.com/SalmanFrs/invtrack-web.git
    cd invtrack-web
-   ```
-
-2. **Install dependencies:**
-
-   ```bash
    npm install
    ```
 
 3. **Configure environment variables:**
-
    ```bash
    cp .env.example .env
    ```
-
    Ensure `.env` points to your local API server:
-
    ```env
    VITE_API_URL=http://127.0.0.1:8000/api
    ```
 
 4. **Start the development server:**
-
    ```bash
    npm run dev
    ```
 
-5. **Build & Lint:**
+5. **Build & lint:**
    ```bash
    npm run build
    npm run lint
    ```
 
-### Seeded Demo Accounts
+---
+
+## Demo Accounts
 
 All seeded demo accounts use the password `password123`:
 
-| Email                     | Role              | Access Scope                                                           |
-| :------------------------ | :---------------- | :--------------------------------------------------------------------- |
-| `admin@invtrack.test`     | `Super Admin`     | Full system access across all warehouses, catalog, transfers, and RBAC |
-| `lead.jkt@invtrack.test`  | `Warehouse Lead`  | Branch-scoped management, stock mutations, and transfer approvals      |
-| `staff.bdg@invtrack.test` | `Warehouse Staff` | Branch-scoped stock viewing, basic mutations, and transfer requests    |
+| Role | Email | Assigned Warehouse |
+| :--- | :--- | :--- |
+| `super_admin` | `admin@invtrack.test` | All Warehouses |
+| `warehouse_lead` | `lead.jkt@invtrack.test` | Jakarta (`WH-JKT-01`) |
+| `staff` | `staff.bdg@invtrack.test` | Bandung (`WH-BDG-01`) |
 
 ---
 
