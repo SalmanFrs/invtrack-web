@@ -9,7 +9,9 @@
 
 Frontend single-page application (SPA) for the **InvTrack Multi-Warehouse Inventory Management System**, delivering real-time stock monitoring, atomic mutations, inter-branch transfers, and role-based access control.
 
-📁 **Repository:** [https://github.com/SalmanFrs/invtrack-web](https://github.com/SalmanFrs/invtrack-web)
+- 🌐 **Live Application:** [https://invtrack-web.vercel.app](https://invtrack-web.vercel.app)
+- 📖 **Backend API Docs (Scramble):** [https://invtrack-api.vercel.app/docs/api](https://invtrack-api.vercel.app/docs/api)
+- 📁 **Backend Repository:** [https://github.com/SalmanFrs/invtrack-api](https://github.com/SalmanFrs/invtrack-api)
 
 ---
 
@@ -67,6 +69,7 @@ src/
    - A running instance of the [**invtrack-api**](https://github.com/SalmanFrs/invtrack-api) backend
 
 2. **Clone & install dependencies:**
+
    ```bash
    git clone https://github.com/SalmanFrs/invtrack-web.git
    cd invtrack-web
@@ -74,15 +77,19 @@ src/
    ```
 
 3. **Configure environment variables:**
+
    ```bash
    cp .env.example .env
    ```
+
    Ensure `.env` points to your local API server:
+
    ```env
    VITE_API_URL=http://127.0.0.1:8000/api
    ```
 
 4. **Start the development server:**
+
    ```bash
    npm run dev
    ```
@@ -99,14 +106,15 @@ src/
 
 All seeded demo accounts use the password `password123`:
 
-| Role | Email | Assigned Warehouse |
-| :--- | :--- | :--- |
-| `super_admin` | `admin@invtrack.test` | All Warehouses |
-| `warehouse_lead` | `lead.jkt@invtrack.test` | Jakarta (`WH-JKT-01`) |
-| `staff` | `staff.bdg@invtrack.test` | Bandung (`WH-BDG-01`) |
+| Role             | Email                     | Assigned Warehouse    |
+| :--------------- | :------------------------ | :-------------------- |
+| `super_admin`    | `admin@invtrack.test`     | All Warehouses        |
+| `warehouse_lead` | `lead.jkt@invtrack.test`  | Jakarta (`WH-JKT-01`) |
+| `staff`          | `staff.bdg@invtrack.test` | Bandung (`WH-BDG-01`) |
 
 ---
 
-## Related Repository
+## Deployment
 
-- **Backend API:** [https://github.com/SalmanFrs/invtrack-api](https://github.com/SalmanFrs/invtrack-api)
+- **Frontend Hosting:** Deployed on **Vercel** as a static SPA with `vercel.json` rewrite rules for client-side routing.
+- **Backend API:** Connected to the Laravel REST API hosted on **Vercel** (`https://invtrack-api.vercel.app/api`).
