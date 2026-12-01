@@ -182,167 +182,68 @@ export function LoginPage() {
             </p>
           </div>
 
-          {/* Live Transfer Topology SVG */}
-          <div className="p-5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
-            <div className="flex items-center justify-between pb-3 mb-4">
+          {/* Live Transfer Topology */}
+          <div className="p-4 sm:p-6 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 pb-2 mb-2">
               <div className="flex items-center gap-2">
-                <GitFork className="w-4 h-4 text-secondary-fixed" />
+                <GitFork className="w-4 h-4 text-secondary-fixed shrink-0" />
                 <span className="text-[13px] font-semibold text-white tracking-wide">
                   Inter-Warehouse Transfer Flow
                 </span>
               </div>
-              <span className="text-xs font-medium text-outline-variant tabular-data">
+              <span className="text-xs font-medium text-outline-variant tabular-data shrink-0">
                 WH-JKT-01 → WH-BDG-01
               </span>
             </div>
 
-            <svg
-              className="w-full h-24 overflow-visible"
-              fill="none"
-              viewBox="0 0 460 90"
-            >
-              <defs>
-                <linearGradient
-                  id="streamGrad"
-                  x1="0%"
-                  x2="100%"
-                  y1="0%"
-                  y2="0%"
-                >
-                  <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.8" />
-                  <stop offset="50%" stopColor="#85f8c4" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#4f46e5" stopOpacity="0.8" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 60 45 L 210 45"
-                stroke="#334155"
-                strokeDasharray="4 4"
-                strokeWidth="2"
-              />
-              <path
-                d="M 250 45 L 400 45"
-                stroke="#334155"
-                strokeDasharray="4 4"
-                strokeWidth="2"
-              />
-              <path
-                d="M 60 45 L 400 45"
-                stroke="url(#streamGrad)"
-                strokeDasharray="12 18"
-                strokeWidth="2.5"
-              >
-                <animate
-                  attributeName="stroke-dashoffset"
-                  dur="3s"
-                  from="120"
-                  repeatCount="indefinite"
-                  to="0"
-                />
-              </path>
-
-              <g transform="translate(60, 45)">
-                <circle
-                  fill="#1e293b"
-                  r="18"
-                  stroke="#4f46e5"
-                  strokeWidth="2.5"
-                />
-                <circle fill="#85f8c4" r="6" />
-                <text
-                  fill="#f8fafc"
-                  fontSize="11"
-                  fontWeight="600"
-                  textAnchor="middle"
-                  x="0"
-                  y="-24"
-                >
+            <div className="flex items-center justify-between gap-2 my-4 px-1 sm:px-6">
+              {/* Node 1: Origin */}
+              <div className="flex flex-col items-center text-center shrink-0">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-100 mb-1.5">
                   WH-JKT-01
-                </text>
-                <text
-                  fill="#94a3b8"
-                  fontSize="10"
-                  textAnchor="middle"
-                  x="0"
-                  y="32"
-                >
+                </span>
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-800 border-2 border-indigo-500 flex items-center justify-center shadow-sm">
+                  <span className="w-3 h-3 rounded-full bg-emerald-300" />
+                </div>
+                <span className="text-[11px] text-slate-300 mt-1.5">
                   Origin Stock
-                </text>
-              </g>
+                </span>
+              </div>
 
-              <g transform="translate(230, 45)">
-                <rect
-                  fill="#0f172a"
-                  height="36"
-                  rx="8"
-                  stroke="#85f8c4"
-                  strokeWidth="2"
-                  width="36"
-                  x="-18"
-                  y="-18"
-                />
-                <text
-                  fill="#85f8c4"
-                  fontSize="14"
-                  fontWeight="bold"
-                  textAnchor="middle"
-                  x="0"
-                  y="5"
-                >
-                  ⇄
-                </text>
-                <text
-                  fill="#85f8c4"
-                  fontSize="10"
-                  fontWeight="600"
-                  textAnchor="middle"
-                  x="0"
-                  y="-24"
-                >
+              {/* Connector 1 */}
+              <div className="flex-1 border-t border-dashed border-slate-600/70 mx-1" />
+
+              {/* Node 2: In Transit */}
+              <div className="flex flex-col items-center text-center shrink-0">
+                <span className="text-[11px] sm:text-xs font-semibold text-emerald-300 mb-1.5">
                   IN TRANSIT
-                </text>
-                <text
-                  fill="#94a3b8"
-                  fontSize="10"
-                  textAnchor="middle"
-                  x="0"
-                  y="32"
-                >
+                </span>
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-slate-900 border-2 border-emerald-300 flex items-center justify-center text-emerald-300 font-bold text-sm shadow-sm">
+                  ⇄
+                </div>
+                <span className="text-[11px] text-slate-300 mt-1.5">
                   Row-Locked
-                </text>
-              </g>
+                </span>
+              </div>
 
-              <g transform="translate(400, 45)">
-                <circle
-                  fill="#1e293b"
-                  r="18"
-                  stroke="#4f46e5"
-                  strokeWidth="2.5"
-                />
-                <circle fill="#c3c0ff" r="6" />
-                <text
-                  fill="#f8fafc"
-                  fontSize="11"
-                  fontWeight="600"
-                  textAnchor="middle"
-                  x="0"
-                  y="-24"
-                >
+              {/* Connector 2 */}
+              <div className="flex-1 border-t border-dashed border-slate-600/70 mx-1" />
+
+              {/* Node 3: Destination */}
+              <div className="flex flex-col items-center text-center shrink-0">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-100 mb-1.5">
                   WH-BDG-01
-                </text>
-                <text
-                  fill="#94a3b8"
-                  fontSize="10"
-                  textAnchor="middle"
-                  x="0"
-                  y="32"
-                >
+                </span>
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-800 border-2 border-indigo-500 flex items-center justify-center shadow-sm">
+                  <span className="w-3 h-3 rounded-full bg-indigo-300" />
+                </div>
+                <span className="text-[11px] text-slate-300 mt-1.5">
                   Inbound Queue
-                </text>
-              </g>
-            </svg>
+                </span>
+              </div>
+            </div>
 
-            <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-outline-variant tabular-data">
+            <div className="mt-2 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-outline-variant tabular-data">
               <span className="inline-flex items-center gap-1.5 text-secondary-fixed">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary-fixed" />
                 Atomic DB Transactions Enabled
@@ -400,8 +301,8 @@ export function LoginPage() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="relative z-10 pt-6 flex flex-wrap items-center justify-between gap-4 text-outline-variant">
-          <div className="flex items-center gap-4 text-xs font-medium">
+        <div className="relative z-10 pt-6 flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between text-outline-variant">
+          <div className="flex flex-wrap justify-center sm:justify-start items-center gap-4 text-xs font-medium whitespace-nowrap">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-secondary-fixed" /> Sanctum
               Token
@@ -413,9 +314,43 @@ export function LoginPage() {
               <Shield className="w-4 h-4 text-tertiary-fixed" /> PostgreSQL
             </span>
           </div>
-          <span className="text-xs text-outline-variant">
-            InvTrack REST API
-          </span>
+          <div className="flex items-center gap-3 text-xs text-outline-variant">
+            <a
+              href="https://invtrack-api.vercel.app/docs/api"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              InvTrack REST API
+            </a>
+            <span className="text-white/20">•</span>
+            <span className="inline-flex items-center gap-2">
+              <svg
+                aria-hidden="true"
+                className="w-3.5 h-3.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <a
+                href="https://github.com/SalmanFrs/invtrack-web"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                Web
+              </a>
+              <span className="text-white/20">/</span>
+              <a
+                href="https://github.com/SalmanFrs/invtrack-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                API
+              </a>
+            </span>
+          </div>
         </div>
       </div>
 
